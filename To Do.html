@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        *{
+            text-align: center;
+            align-items: center;
+        }
+        /* #inputArea{
+            
+        } */
+        #addbtn{
+            border-radius: 5px;
+            color: white;
+            background-color: green;
+            height: 35px;
+            width: 50px;
+        }
+        #todoInput{
+            width: 150px;
+            height: 40px;
+            border-radius: 5px;
+        }
+        #todolist{
+            list-style: none;
+            padding: 0;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        #todolist li{
+            background-color: white;
+            padding: 12px 16px;
+            margin: 8px 0;
+            border-radius: 8px;
+            font-size: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        #todolist li.done{
+            text-decoration: line-through;
+            color: gray;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="title">My To Do list</h1>
+    <div id="inputArea">
+        <input type="text" id="todoInput" placeholder="Type a task..."/>
+        <button id="addbtn">Add</button>
+    </div>
+    <ul id="todolist">
+        
+    </ul>
+    <script>
+        const todoInput = document.getElementById("todoInput");
+        const addbtn = document.getElementById("addbtn");
+        const todolist = document.getElementById("todolist");
+
+        addbtn.addEventListener("click",function(){
+            const text = todoInput.value.trim();
+            if(text === ""){
+                return ;
+            }
+            const  li = document.createElement("li");
+            const  span = document.createElement("span");
+            span.textContent = text;
+            const  buttons = document.createElement("div");
+            const  doneBtn = document.createElement("button");
+            doneBtn.addEventListener("click",function(){
+              li.classList.toggle("done");  
+            })
+            doneBtn.innerText = "done";
+            const  deleteBtn = document.createElement("button");
+            deleteBtn.addEventListener("click",function(){
+              todolist.removeChild(li);  
+            })
+            deleteBtn.innerText = "delete";
+            li.appendChild(span);
+            li.appendChild(buttons);
+            todolist.appendChild(li);
+            buttons.appendChild(deleteBtn);
+            buttons.appendChild(doneBtn);
+            todoInput.value = "";
+        })
+    </script>
+</body>
+</html>
